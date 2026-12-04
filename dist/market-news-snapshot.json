@@ -245,7 +245,7 @@
         "publishedAt": "2026-12-01T23:19:00+00:00"
       }
     ],
-    "stale": false
+    "stale": true
   },
   "rates": {
     "provider": "Google News RSS",
@@ -493,7 +493,7 @@
         "publishedAt": "2026-12-02T12:20:00+00:00"
       }
     ],
-    "stale": false
+    "stale": true
   },
   "fx": {
     "provider": "Google News RSS",
@@ -741,7 +741,7 @@
         "publishedAt": "2026-12-02T01:01:00+00:00"
       }
     ],
-    "stale": false
+    "stale": true
   },
   "economy": {
     "provider": "Google News RSS",
@@ -989,7 +989,7 @@
         "publishedAt": "2026-12-02T13:00:32+00:00"
       }
     ],
-    "stale": false
+    "stale": true
   },
   "jobs": {
     "provider": "Google News RSS",
@@ -1237,7 +1237,7 @@
         "publishedAt": "2026-12-01T19:24:13+00:00"
       }
     ],
-    "stale": false
+    "stale": true
   },
   "companies": {
     "provider": "Google News RSS",
@@ -1485,6 +1485,6 @@
         "publishedAt": "2026-12-02T21:03:40+00:00"
       }
     ],
-    "stale": false
+    "stale": true
   }
 }
