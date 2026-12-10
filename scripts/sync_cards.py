@@ -37,6 +37,10 @@ SRC_LINK = '<a class="back-bar-left" href="index.html">'
 # 언급만 자기 순위다(다른 카드를 인용한 순위는 그대로 둔다 — preview fix_card_rank_text.py와 같은 규칙).
 BACKBAR = re.compile(r'<span class="back-bar-current">[^<]*?시총 (\d+)위')
 MENTION = re.compile(r"시총 (\d+)위")
+# 순위 숫자 없이 만든 새 카드(preview v2/research/tools/prep.py의 자리표시 "{T} · 시총 순"). 자기 순위로 적을 숫자가 없으니
+# 상단 표시줄만 그날 순위로 채운다 — 본문의 다른 "시총 N위"는 다른 카드 인용일 수 있어 건드리지 않는다(2026-12-09, APP가
+# 상위 100에 들어온 12-06부터 자동 승격이 여기서 멈췄다).
+PLACEHOLDER = re.compile(r'(<span class="back-bar-current">[^<]*?)시총 순(?=\s*<)')
 DST_LINK = '<a class="back-bar-left" href="../index.html">'
 
 
@@ -71,11 +75,14 @@ def main():
             sys.exit(f"{src.name}: expected exactly 1 back-bar home link, found {body.count(SRC_LINK)}")
         body = body.replace(SRC_LINK, DST_LINK)
         if ticker in rank:
-            bb = BACKBAR.search(body)
-            if not bb:
+            bb, want = BACKBAR.search(body), rank[ticker]
+            if bb:
+                stated = int(bb.group(1))
+                body = MENTION.sub(lambda m: f"시총 {want}위" if int(m.group(1)) == stated else m.group(0), body)
+            elif len(PLACEHOLDER.findall(body)) == 1:
+                body = PLACEHOLDER.sub(lambda m: f"{m.group(1)}시총 {want}위", body)
+            else:
                 sys.exit(f"{src.name}: no back-bar rank label, so its own rank cannot be identified")
-            stated, want = int(bb.group(1)), rank[ticker]
-            body = MENTION.sub(lambda m: f"시총 {want}위" if int(m.group(1)) == stated else m.group(0), body)
         dst = DEST / src.name
         if not dst.exists():
             new.append(ticker)
